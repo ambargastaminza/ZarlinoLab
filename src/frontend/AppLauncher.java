@@ -1,5 +1,23 @@
 package frontend;
 
-public class AppLauncher {
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
+import static javafx.application.Application.launch;
+
+public class AppLauncher extends Application {
+    public void main(){
+        launch();
+    }
+
+    @Override
+    public void start(Stage primaryStage){
+        VBox vbox = new VBox();
+
+        Scene scene = new Scene(vbox, 800, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
 }
