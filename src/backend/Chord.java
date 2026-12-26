@@ -24,4 +24,10 @@ public class Chord {
         Note newFifth = notes.get(rootIdx + 4);
         return new Chord(newRoot, newThird, newFifth, transpSc);
     }
+
+    public String getGrade(){
+        String[] grades = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"};
+        int grade = scale.getNotes().indexOf(root);
+        return grades[grade];
+    }
 }
