@@ -15,9 +15,27 @@ public class Chord {
         this.scale = scale;
     }
 
+    public Note getRoot() {
+        return root;
+    }
+
+    public Note getThird() {
+        return third;
+    }
+
+    public Note getFifth() {
+        return fifth;
+    }
+
     public String getGrade(){
         String[] grades = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"};
         int grade = scale.getNotes().indexOf(root);
         return grades[grade];
+    }
+
+    @Override
+    public String toString(){
+        ChordType chordType = ChordType.raiseType(root.getDistance(third), third.getDistance(fifth));
+        return "%s%s".formatted(root.getAmericanName(), chordType.toString());
     }
 }
