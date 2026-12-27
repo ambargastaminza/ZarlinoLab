@@ -1,7 +1,6 @@
 package backend;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import static backend.Note.NOTES_COUNT;
