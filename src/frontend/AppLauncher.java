@@ -13,11 +13,12 @@ public class AppLauncher extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage){
-        VBox vbox = new VBox();
+    public void start(Stage stage){
+        stage.setTitle("ZarlinoLab");
 
+        VBox vbox = new VBox();
         Scene scene = new Scene(vbox, 800, 600);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        stage.setScene(scene);
+        stage.show();
     }
 }
