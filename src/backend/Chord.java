@@ -1,7 +1,5 @@
 package backend;
 
-import java.util.List;
-
 public class Chord {
     private final Note root;
     private final Note third;
