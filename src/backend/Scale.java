@@ -43,4 +43,8 @@ public abstract class Scale {
         }
         return chords;
     }
+
+    public boolean containsNote(Note note){
+        return notes.contains(note);
+    }
 }
