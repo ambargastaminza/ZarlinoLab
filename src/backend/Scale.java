@@ -39,7 +39,7 @@ public abstract class Scale {
             Note root = notes.get(i);
             Note third = notes.get((i+2) % NOTES_COUNT);
             Note fifth = notes.get((i+4) % NOTES_COUNT);
-            chords.add(new Chord(root, third, fifth, this));
+            chords.add(new Chord(root, third, fifth));
         }
         return chords;
     }

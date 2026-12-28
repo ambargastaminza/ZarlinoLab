@@ -4,13 +4,11 @@ public class Chord {
     private final Note root;
     private final Note third;
     private final Note fifth;
-    private final Scale scale;
 
-    public Chord(Note root, Note third, Note fifth, Scale scale){
+    public Chord(Note root, Note third, Note fifth){
         this.root = root;
         this.third = third;
         this.fifth = fifth;
-        this.scale = scale;
     }
 
     public Note getRoot() {
@@ -25,7 +23,7 @@ public class Chord {
         return fifth;
     }
 
-    public String getGrade(){
+    public String getGrade(Scale scale){
         String[] grades = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"};
         int grade = scale.getNotes().indexOf(root);
         return grades[grade];
@@ -35,7 +33,7 @@ public class Chord {
         Note newRoot = root.transpose(semitones);
         Note newThird = third.transpose(semitones);
         Note newFifth = fifth.transpose(semitones);
-        return new Chord(newRoot, newThird, newFifth, scale.transposeScale(semitones));
+        return new Chord(newRoot, newThird, newFifth);
     }
 
     @Override
