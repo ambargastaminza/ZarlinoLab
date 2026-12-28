@@ -33,6 +33,13 @@ public class Chord {
         return grades[grade];
     }
 
+    public Chord transposeChord(int semitones){
+        Note newRoot = root.transpose(semitones);
+        Note newThird = third.transpose(semitones);
+        Note newFifth = fifth.transpose(semitones);
+        return new Chord(newRoot, newThird, newFifth, scale.transposeScale(semitones));
+    }
+
     @Override
     public String toString(){
         ChordType chordType = ChordType.raiseType(root.getDistance(third), third.getDistance(fifth));
