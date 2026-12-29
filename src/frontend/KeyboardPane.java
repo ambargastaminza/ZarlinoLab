@@ -14,10 +14,14 @@ public class KeyboardPane extends Canvas {
 
     private static final Note[] BLACK_NOTES = {Note.C_SHARP, Note.D_SHARP, Note.F_SHARP, Note.G_SHARP, Note.A_SHARP};
 
+    private static final int WIDTH = 700;
+
+    private static final int HEIGHT = 200;
+
     private Scale scale;
 
-    public KeyboardPane(int width, int height){
-        super(width, height);
+    public KeyboardPane(){
+        super(WIDTH, HEIGHT);
         redraw();
     }
 
