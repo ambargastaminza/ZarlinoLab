@@ -12,6 +12,10 @@ public class KeyboardPane extends Canvas {
 
     private static final Note[] WHITE_NOTES = {Note.C, Note.D, Note.E, Note.F, Note.G, Note.A, Note.B};
 
+    private static final int ORDINAL_OF_E = 2;
+
+    private static final int ORDINAL_OF_B = 6;
+
     private static final Note[] BLACK_NOTES = {Note.C_SHARP, Note.D_SHARP, Note.F_SHARP, Note.G_SHARP, Note.A_SHARP};
 
     private static final int WIDTH = 700;
@@ -45,7 +49,7 @@ public class KeyboardPane extends Canvas {
         }
 
         for(int i = 0; i < WHITE_NOTES.length; i++){
-            if((i % WHITE_NOTES.length) != Note.E.ordinal() && (i % WHITE_NOTES.length) != Note.B.ordinal()){
+            if((i % WHITE_NOTES.length) != ORDINAL_OF_E && (i % WHITE_NOTES.length) != ORDINAL_OF_B){
                 double x = (i + 1) * widthWhite - widthBlack / 2;
                 gc.setFill(keyColorForBlacks(i + 1));
                 gc.fillRect(x, 0, widthBlack, heightBlack);
@@ -54,7 +58,7 @@ public class KeyboardPane extends Canvas {
     }
 
     private Color keyColor(int key, Color color, Note[] notesArray){
-        if(scale.containsNote(notesArray[key % NOTES_COUNT])){     // Falta agregar getScale() que permite obtener la escala que selecciona el usuario.
+        if(scale.containsNote(notesArray[key % NOTES_COUNT])){     // Falta agregar el color naranja para notas seleccionadas por el usuario.
             return Color.YELLOW;
         }
         return color;
