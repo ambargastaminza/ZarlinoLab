@@ -1,7 +1,7 @@
 package backend;
 
 public enum Note {
-    C("Do", "C"), C_SHARP("Do#", "C#"), D("Re", "D"), D_SHARP("Re#", "D#"), E("Mi", "E"), F("Fa", "F"), F_SHARP("Fa#", "F#"), G("Sol", "G"), G_SHARP("Sol#", "G#"), A("La", "A"), A_SHARP("La#", "La"), B("Si", "B");
+    C("Do", "C"), C_SHARP("Do#", "C#"), D("Re", "D"), D_SHARP("Re#", "D#"), E("Mi", "E"), F("Fa", "F"), F_SHARP("Fa#", "F#"), G("Sol", "G"), G_SHARP("Sol#", "G#"), A("La", "A"), A_SHARP("La#", "A#"), B("Si", "B");
 
     private String latinName;
     private String americanName;

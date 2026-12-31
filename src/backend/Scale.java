@@ -17,8 +17,8 @@ public abstract class Scale {
         Note[] notesInOrder = Note.values();
         notes.add(keyNote);
         int idx = keyNote.ordinal();
-        for(int i = 0; i < PATTERN.length; i++){
-            notes.add(notesInOrder[idx + PATTERN[i]]);
+        for(int i = 0; i < PATTERN.length-1; i++){
+            notes.add(notesInOrder[(idx + PATTERN[i]) % NOTES_COUNT]);
             idx += PATTERN[i];
         }
     }
@@ -35,15 +35,19 @@ public abstract class Scale {
 
     public List<Chord> getChords(){
         List<Chord> chords = new ArrayList<>();
-        for(int i = 0; i < NOTES_COUNT; i++){
+        for(int i = 0; i < notes.size(); i++){
             Note root = notes.get(i);
-            Note third = notes.get((i+2) % NOTES_COUNT);
-            Note fifth = notes.get((i+4) % NOTES_COUNT);
+            Note third = notes.get((i+2) % notes.size());
+            Note fifth = notes.get((i+4) % notes.size());
             chords.add(new Chord(root, third, fifth));
         }
         return chords;
     }
 
+    public Chord getChord(int degree){
+        return getChords().get(degree-1);
+    }
+  
     public boolean containsNote(Note note){
         return notes.contains(note);
     }
