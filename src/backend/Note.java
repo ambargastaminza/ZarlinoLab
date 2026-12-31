@@ -30,4 +30,9 @@ public enum Note {
     public int getDistance(Note other){
         return Math.floorMod(other.ordinal() - ordinal(), NOTES_COUNT);
     }
+
+    @Override
+    public String toString(){
+        return latinName;       // El toString() devuelve el nombre latino (provisorio - ver cómo resolver)
+    }
 }
