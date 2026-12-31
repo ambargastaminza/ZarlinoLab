@@ -1,11 +1,9 @@
 package frontend;
 
+import backend.Note;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import static javafx.application.Application.launch;
 
 public class AppLauncher extends Application {
     public void main(){
@@ -16,9 +14,9 @@ public class AppLauncher extends Application {
     public void start(Stage stage){
         stage.setTitle("ZarlinoLab");
 
-        VBox vbox = new VBox();
-        Scene scene = new Scene(vbox, 800, 600);
+        Scene scene = new Scene(new MainPane(), 800, 600);
         stage.setScene(scene);
+
         stage.show();
     }
 }
