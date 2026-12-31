@@ -31,7 +31,8 @@ public enum Note {
         return Math.floorMod(other.ordinal() - ordinal(), NOTES_COUNT);
     }
 
+    @Override
     public String toString(){
-        return latinName;
+        return latinName;       // El toString() devuelve el nombre latino (provisorio - ver cómo resolver)
     }
 }

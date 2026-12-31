@@ -47,4 +47,8 @@ public abstract class Scale {
     public Chord getChord(int degree){
         return getChords().get(degree-1);
     }
+  
+    public boolean containsNote(Note note){
+        return notes.contains(note);
+    }
 }
