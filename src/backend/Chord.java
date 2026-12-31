@@ -4,6 +4,7 @@ public class Chord {
     private final Note root;
     private final Note third;
     private final Note fifth;
+    private static final String[] grades = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"};
 
     public Chord(Note root, Note third, Note fifth){
         this.root = root;
@@ -23,8 +24,7 @@ public class Chord {
         return fifth;
     }
 
-    public String getGrade(Scale scale){
-        String[] grades = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"};
+    public String getdegree(Scale scale){
         int grade = scale.getNotes().indexOf(root);
         return grades[grade];
     }
