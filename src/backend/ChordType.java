@@ -17,7 +17,7 @@ public enum ChordType {
     }
 
     public static ChordType raiseType(int dist1, int dist2){
-        ChordType[] chordTypes = ChordType.values();
+        ChordType[] chordTypes = values();
         for (int i = 0; i < chordTypes.length; i++){
             if(chordTypes[i].isTypeOf(dist1, dist2)){
                 return chordTypes[Math.floorMod(i, chordTypes.length)];
